@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <title>VAPT for Startups in Bangladesh: A Practical Guide | Moinul Islam</title>
+  <meta name="description" content="VAPT for startups in Bangladesh: how to scope a vulnerability assessment and penetration test, prepare your QA team, read the report and retest fixes.">
+  <meta name="author" content="Moinul Islam">
+  <meta name="theme-color" content="#fafafd">
+  <link rel="canonical" href="https://moinulislam.pages.dev/blog/vapt-for-startups-bangladesh/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://moinulislam.pages.dev/blog/vapt-for-startups-bangladesh/">
+  <meta property="og:title" content="VAPT for Startups in Bangladesh: A Practical Guide | Moinul Islam">
+  <meta property="og:description" content="VAPT for startups in Bangladesh: how to scope a vulnerability assessment and penetration test, prepare your QA team, read the report and retest fixes.">
+  <meta property="og:image" content="https://moinulislam.pages.dev/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="VAPT for Startups in Bangladesh: A Practical Guide | Moinul Islam">
+  <meta name="twitter:description" content="VAPT for startups in Bangladesh: how to scope a vulnerability assessment and penetration test, prepare your QA team, read the report and retest fixes.">
+  <meta name="twitter:image" content="https://moinulislam.pages.dev/assets/img/og-image.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "VAPT for Startups in Bangladesh: A Practical Guide",
+  "description": "VAPT for startups in Bangladesh: how to scope a vulnerability assessment and penetration test, prepare your QA team, read the report and retest fixes.",
+  "url": "https://moinulislam.pages.dev/blog/vapt-for-startups-bangladesh/",
+  "mainEntityOfPage": "https://moinulislam.pages.dev/blog/vapt-for-startups-bangladesh/",
+  "datePublished": "2026-11-29",
+  "dateModified": "2026-11-29",
+  "inLanguage": "en",
+  "keywords": [
+    "VAPT for startups in Bangladesh",
+    "vulnerability assessment and penetration testing",
+    "penetration testing Bangladesh",
+    "security testing",
+    "OWASP",
+    "QA"
+  ],
+  "wordCount": 1500,
+  "image": "https://moinulislam.pages.dev/assets/img/og-image.png",
+  "author": {
+    "@type": "Person",
+    "name": "Moinul Islam",
+    "url": "https://moinulislam.pages.dev/",
+    "jobTitle": "QA Automation & Security Testing Engineer"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Moinul Islam",
+    "url": "https://moinulislam.pages.dev/"
+  }
+}
+  </script>
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/img/favicon-96.png" type="image/png" sizes="96x96">
+  <link rel="icon" href="/assets/img/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="alternate" type="application/atom+xml" href="/blog/feed.xml" title="Moinul Islam — Blog">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script src="/assets/js/theme-init.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img class="brand-mark" src="/assets/img/profile.webp" alt="" width="34" height="34">
+        <span class="brand-name">Moinul Islam</span>
+      </a>
+      <nav class="site-nav page-nav" aria-label="Main">
+        <a href="/">Portfolio</a>
+        <a href="/blog/">Blog</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="true">
+        <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="article">
+    <article class="container">
+      <p class="breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a></p>
+      <h1>VAPT for Startups in Bangladesh: A Practical Guide</h1>
+      <p class="post-meta">By <a href="/">Moinul Islam</a> · <time datetime="2026-11-29">29 November 2026</time></p>
+
+        <p class="lead">VAPT (vulnerability assessment and penetration testing) for startups in Bangladesh works best when you treat it as a planned test, not an audit you survive: write a clear scope, give the testers a production-like staging environment and test accounts, then fix and retest every finding. A small team can get real value from one well-scoped engagement a year, as long as the QA team handles the basic checks first so the paid testers spend their time on the hard problems.</p>
+        <p>This guide is for founders, engineering leads and QA engineers at fintech, e-commerce, HRMS and SaaS startups who have been asked for a "VAPT report" by a partner, an investor or an enterprise customer and want to do it properly.</p>
+        <p><strong>Only test systems you are authorised to test.</strong> A penetration test needs written permission from the system owner, including any third-party hosting or payment provider whose rules require it. Without that, the same activity is unauthorised access.</p>
+
+        <h2>1. What VAPT actually covers</h2>
+        <p>The two halves answer different questions:</p>
+        <ul>
+          <li><strong>Vulnerability assessment (VA):</strong> a broad sweep, mostly tool-driven, that lists known weaknesses: outdated software, missing patches, open ports, weak TLS settings, missing security headers and known-vulnerable dependencies. It tells you <em>what might be wrong</em>.</li>
+          <li><strong>Penetration testing (PT):</strong> a time-boxed, manual attempt to exploit weaknesses the way an attacker would: bypass login, reach another customer's data, change a price, escalate from user to admin. It tells you <em>what an attacker can actually do</em>.</li>
+        </ul>
+        <p>A scan-only report is cheap and fast, but it rarely finds business-logic and access-control bugs, which are the ones that hurt startups most. If a vendor's quote doesn't include manual testing time, you are buying a VA, not a VAPT.</p>
+
+        <h2>2. When a startup in Bangladesh needs VAPT</h2>
+        <p>Most startups in Bangladesh first meet VAPT as a requirement from someone else. Common triggers:</p>
+        <ul>
+          <li><strong>Partner due diligence:</strong> banks, mobile financial services and payment gateways often ask for a recent security assessment before they connect your product to their systems.</li>
+          <li><strong>Enterprise sales:</strong> large customers send security questionnaires, and "date of last penetration test" is a standard question.</li>
+          <li><strong>Regulation:</strong> if your company is regulated, or serves regulated institutions, read the current guidelines from your regulator (for example, Bangladesh Bank's ICT security guidelines for banks and financial institutions) and confirm the testing frequency they expect. Don't rely on a vendor's summary.</li>
+          <li><strong>Big changes:</strong> before a public launch, after adding payments or a new mobile app, or after a major rewrite of authentication.</li>
+        </ul>
+        <p>Ask the party requesting the report what they need to see: a full report, an executive summary, or a letter confirming that high-risk findings were fixed. That answer shapes your scope.</p>
+
+        <h2>3. Write the scope before you contact a vendor</h2>
+        <p>A vague scope ("test our app") gets you a vague report. One page is enough:</p>
+<pre tabindex="0"><code>Target:        https://staging.example.com.bd  (web)
+               https://api-staging.example.com.bd  (REST API, OpenAPI file attached)
+               Android app build 2.4.0 (APK supplied)
+Out of scope:  production, third-party payment pages, email/SMS providers,
+               denial-of-service and social engineering
+Roles:         customer, merchant, support agent, admin (2 accounts each)
+Approach:      grey box (accounts + API docs, no source code)
+Window:        10 working days, Sunday-Thursday, 10:00-19:00 BST
+Contacts:      tech lead (phone), DevOps on call (phone)
+Deliverables:  report with severity and steps, one free retest, summary letter
+Methodology:   OWASP WSTG, OWASP API Security Top 10, OWASP MASVS (mobile)</code></pre>
+        <p>List every role, because most serious findings are one role reaching another role's data or actions. The methodology line gives you something concrete to check the report against: the <a href="https://owasp.org/www-project-web-security-testing-guide/" target="_blank" rel="noopener noreferrer">OWASP Web Security Testing Guide</a>, the <a href="https://owasp.org/API-Security/" target="_blank" rel="noopener noreferrer">OWASP API Security Top 10</a> and, for mobile apps, the <a href="https://mas.owasp.org/MASVS/" target="_blank" rel="noopener noreferrer">OWASP MASVS</a>.</p>
+
+        <h2>4. Choose black, grey or white box</h2>
+        <ul>
+          <li><strong>Black box:</strong> the testers get only a URL. It mimics an outside attacker but wastes paid days on discovery, and authenticated features get less attention.</li>
+          <li><strong>Grey box:</strong> the testers get accounts for each role and API documentation. This is the best value for most startups, because it puts the time into the logged-in product, where customer data lives.</li>
+          <li><strong>White box:</strong> the testers also get source code or architecture access. It finds the most, but costs more and needs more trust and an NDA.</li>
+        </ul>
+
+        <h2>5. Prepare the environment and the team</h2>
+        <p>Many engagements lose days to setup problems. Before day one:</p>
+        <ul>
+          <li><strong>Staging that matches production:</strong> same build, same web server and TLS settings, same WAF rules if you use one. A finding on a different configuration is easy to dismiss and hard to act on.</li>
+          <li><strong>Test data, not customer data:</strong> seed realistic but fake records. Never copy real national ID numbers, phone numbers or salaries into staging.</li>
+          <li><strong>OTP and SMS:</strong> phone-number login with an OTP is common in Bangladeshi products. Give testers a way to receive OTPs on staging (a test number or a log they can read) so they can test the OTP flow itself, including rate limits and reuse.</li>
+          <li><strong>Payment sandbox:</strong> point checkout at your payment gateway's sandbox so testers can try amount tampering and callback manipulation without moving real money.</li>
+          <li><strong>Written authorisation:</strong> a signed letter listing targets, dates and source IP addresses, so your hosting provider and on-call team don't treat the test as an attack.</li>
+          <li><strong>Backups and a freeze:</strong> take a staging backup and avoid deploying mid-test, or tell the testers what changed.</li>
+        </ul>
+
+        <h2>6. What your QA team can do before the testers arrive</h2>
+        <p>Don't pay specialists to report missing headers and an outdated library. A QA engineer can run a baseline pass on staging in an afternoon:</p>
+<pre tabindex="0"><code># Open ports and service versions (staging only, with permission)
+nmap -sV -Pn --top-ports 1000 staging.example.com.bd
+
+# Passive OWASP ZAP baseline scan, HTML report in the current folder
+docker run --rm -v "$(pwd)":/zap/wrk/:rw -t ghcr.io/zaproxy/zaproxy:stable \
+  zap-baseline.py -t https://staging.example.com.bd -r zap-report.html
+
+# Known-vulnerable dependencies in a Node.js project
+npm audit --omit=dev</code></pre>
+        <p>Fix what these find, then run the manual checks that catch the most common startup bugs: swap object IDs between two accounts, call admin endpoints as a normal user, and tamper with tokens. The <a href="/blog/web-application-security-testing-checklist-bangladesh/">web application security testing checklist for Bangladesh</a> and the <a href="/blog/api-security-testing-checklist/">API security testing checklist</a> cover these step by step. The ZAP <a href="https://www.zaproxy.org/docs/docker/baseline-scan/" target="_blank" rel="noopener noreferrer">baseline scan documentation</a> explains the options.</p>
+
+        <h2>7. Read the report and fix by risk</h2>
+        <p>A good report gives each finding a title that states the impact, a severity, exact reproduction steps, evidence and a fix. Many vendors score severity with <a href="https://www.first.org/cvss/" target="_blank" rel="noopener noreferrer">CVSS</a>; also ask what the finding means for your business, because a "medium" that exposes salary data in an HRMS may matter more than a "high" on an internal tool.</p>
+        <ol>
+          <li><strong>Reproduce each finding</strong> on staging before fixing it, so you know the fix works.</li>
+          <li><strong>Fix critical and high findings first</strong> and set dates for the rest. Write down any risk you accept, with a reason and an owner.</li>
+          <li><strong>Ask for the retest</strong> once fixes are deployed, and get the updated report or a closure letter. That is usually what partners want to see.</li>
+          <li><strong>Turn each finding into an automated test</strong> so it can't come back. The <a href="/blog/qa-automation-security-testing-ci-pipeline/">CI pipeline guide</a> shows how to run these checks on every pull request.</li>
+        </ol>
+
+        <h2>8. Questions to ask a VAPT vendor</h2>
+        <ul>
+          <li>How many days of manual testing are included, and who does the work?</li>
+          <li>Which methodology do you follow, and can we see a redacted sample report?</li>
+          <li>Is a retest included, and within what time window?</li>
+          <li>How do you store our data, credentials and findings, and when do you delete them?</li>
+          <li>Will you sign an NDA and stay within the written scope and test window?</li>
+        </ul>
+        <p>A low price for a large scope usually means an automated scan with a company logo on it. Compare quotes by manual testing days, not by page count.</p>
+
+        <h2>Key takeaways</h2>
+        <ul>
+          <li>A vulnerability assessment lists weaknesses; a penetration test proves what an attacker can do. You need both.</li>
+          <li>A one-page scope with every role and a named methodology is the biggest quality lever.</li>
+          <li>Grey-box testing on a production-like staging environment is the best value for most startups.</li>
+          <li>Let QA clear the easy findings first, so paid time goes to access control and business logic.</li>
+          <li>The engagement isn't finished until fixes are retested and turned into regression tests.</li>
+        </ul>
+
+        <h2>FAQ</h2>
+        <h3>How often should a startup do VAPT?</h3>
+        <p>At least once a year and after major changes, such as adding payments, launching a mobile app or rebuilding login. If a regulator or partner sets a frequency, follow theirs. Between engagements, run automated security checks in CI so issues are caught on every release.</p>
+        <h3>Can our QA team do VAPT instead of hiring a vendor?</h3>
+        <p>A QA team can cover a lot: scanning, access-control tests, token tests and input validation on every release. Many partners still ask for an independent report, and an outside tester brings fresh eyes, so most startups combine in-house testing with an external engagement.</p>
+        <h3>What should a VAPT report include?</h3>
+        <p>The scope and dates, the methodology, an executive summary, and for each finding: severity, affected URL or endpoint, reproduction steps, evidence and a recommended fix. After the retest, it should show which findings are closed and which remain open.</p>
+
+        <aside class="author-box" aria-label="About the author">
+          <p><strong>Moinul Islam</strong> is a QA automation and security testing engineer in Dhaka, Bangladesh, with nearly six years of web, mobile and API testing, building test automation frameworks and doing hands-on security testing with Burp Suite, OWASP ZAP and Kali Linux. <a href="/">See the portfolio</a> or <a href="mailto:sabbir722722@gmail.com">get in touch</a>.</p>
+        </aside>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Moinul Islam · QA Automation &amp; Security Testing Engineer, Dhaka, Bangladesh</p>
+      <p><a href="/blog/feed.xml">RSS / Atom feed</a></p>
+    </div>
+  </footer>
+
+  <script src="/assets/js/page.js"></script>
+  <script src="/assets/js/vendor/lenis.min.js"></script>
+  <script src="/assets/js/motion.js"></script>
+</body>
+</html>
