@@ -45,6 +45,7 @@
 
 ## Articles
 
+- SQL Injection Testing for QA Engineers: A Checklist: https://moinulislam.pages.dev/blog/sql-injection-testing-for-qa-engineers/
 - VAPT for Startups in Bangladesh: A Practical Guide: https://moinulislam.pages.dev/blog/vapt-for-startups-bangladesh/
 - API Security Testing Checklist for QA Engineers: https://moinulislam.pages.dev/blog/api-security-testing-checklist/
 - Security Testing in Bangladesh: A Web Application Checklist: https://moinulislam.pages.dev/blog/web-application-security-testing-checklist-bangladesh/
