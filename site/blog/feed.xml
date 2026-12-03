@@ -4,8 +4,15 @@
   <link href="https://moinulislam.pages.dev/blog/"/>
   <link rel="self" href="https://moinulislam.pages.dev/blog/feed.xml"/>
   <id>https://moinulislam.pages.dev/blog/</id>
-  <updated>2026-11-29T00:00:00Z</updated>
+  <updated>2026-12-03T00:00:00Z</updated>
   <author><name>Moinul Islam</name></author>
+  <entry>
+    <title>SQL Injection Testing for QA Engineers: A Checklist</title>
+    <link href="https://moinulislam.pages.dev/blog/sql-injection-testing-for-qa-engineers/"/>
+    <id>https://moinulislam.pages.dev/blog/sql-injection-testing-for-qa-engineers/</id>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <summary>How QA engineers test for SQL injection: map inputs, probe with quotes, confirm boolean and time-based SQLi with Burp Suite and sqlmap, then automate the checks.</summary>
+  </entry>
   <entry>
     <title>VAPT for Startups in Bangladesh: A Practical Guide</title>
     <link href="https://moinulislam.pages.dev/blog/vapt-for-startups-bangladesh/"/>
