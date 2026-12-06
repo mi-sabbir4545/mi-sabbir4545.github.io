@@ -4,8 +4,15 @@
   <link href="https://moinulislam.pages.dev/blog/"/>
   <link rel="self" href="https://moinulislam.pages.dev/blog/feed.xml"/>
   <id>https://moinulislam.pages.dev/blog/</id>
-  <updated>2026-12-03T00:00:00Z</updated>
+  <updated>2026-12-06T00:00:00Z</updated>
   <author><name>Moinul Islam</name></author>
+  <entry>
+    <title>OWASP Top 10 Testing Guide for Bangladeshi Developers</title>
+    <link href="https://moinulislam.pages.dev/blog/owasp-top-10-testing-guide-bangladesh/"/>
+    <id>https://moinulislam.pages.dev/blog/owasp-top-10-testing-guide-bangladesh/</id>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <summary>An OWASP Top 10 testing guide for Bangladeshi developers: how to test each 2025 risk, from access control to supply chain, with Burp Suite, ZAP and Playwright.</summary>
+  </entry>
   <entry>
     <title>SQL Injection Testing for QA Engineers: A Checklist</title>
     <link href="https://moinulislam.pages.dev/blog/sql-injection-testing-for-qa-engineers/"/>
