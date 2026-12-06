@@ -45,6 +45,7 @@
 
 ## Articles
 
+- OWASP Top 10 Testing Guide for Bangladeshi Developers: https://moinulislam.pages.dev/blog/owasp-top-10-testing-guide-bangladesh/
 - SQL Injection Testing for QA Engineers: A Checklist: https://moinulislam.pages.dev/blog/sql-injection-testing-for-qa-engineers/
 - VAPT for Startups in Bangladesh: A Practical Guide: https://moinulislam.pages.dev/blog/vapt-for-startups-bangladesh/
 - API Security Testing Checklist for QA Engineers: https://moinulislam.pages.dev/blog/api-security-testing-checklist/

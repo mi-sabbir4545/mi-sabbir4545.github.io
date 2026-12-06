@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <title>OWASP Top 10 Testing Guide for Bangladeshi Developers | Moinul Islam</title>
+  <meta name="description" content="An OWASP Top 10 testing guide for Bangladeshi developers: how to test each 2025 risk, from access control to supply chain, with Burp Suite, ZAP and Playwright.">
+  <meta name="author" content="Moinul Islam">
+  <meta name="theme-color" content="#fafafd">
+  <link rel="canonical" href="https://moinulislam.pages.dev/blog/owasp-top-10-testing-guide-bangladesh/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://moinulislam.pages.dev/blog/owasp-top-10-testing-guide-bangladesh/">
+  <meta property="og:title" content="OWASP Top 10 Testing Guide for Bangladeshi Developers | Moinul Islam">
+  <meta property="og:description" content="An OWASP Top 10 testing guide for Bangladeshi developers: how to test each 2025 risk, from access control to supply chain, with Burp Suite, ZAP and Playwright.">
+  <meta property="og:image" content="https://moinulislam.pages.dev/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OWASP Top 10 Testing Guide for Bangladeshi Developers | Moinul Islam">
+  <meta name="twitter:description" content="An OWASP Top 10 testing guide for Bangladeshi developers: how to test each 2025 risk, from access control to supply chain, with Burp Suite, ZAP and Playwright.">
+  <meta name="twitter:image" content="https://moinulislam.pages.dev/assets/img/og-image.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "OWASP Top 10 Testing Guide for Bangladeshi Developers",
+  "description": "An OWASP Top 10 testing guide for Bangladeshi developers: how to test each 2025 risk, from access control to supply chain, with Burp Suite, ZAP and Playwright.",
+  "url": "https://moinulislam.pages.dev/blog/owasp-top-10-testing-guide-bangladesh/",
+  "mainEntityOfPage": "https://moinulislam.pages.dev/blog/owasp-top-10-testing-guide-bangladesh/",
+  "datePublished": "2026-12-06",
+  "dateModified": "2026-12-06",
+  "inLanguage": "en",
+  "keywords": [
+    "OWASP Top 10 testing guide",
+    "OWASP Top 10 2025",
+    "security testing Bangladesh",
+    "web application security",
+    "Burp Suite",
+    "OWASP ZAP",
+    "Playwright"
+  ],
+  "wordCount": 1526,
+  "image": "https://moinulislam.pages.dev/assets/img/og-image.png",
+  "author": {
+    "@type": "Person",
+    "name": "Moinul Islam",
+    "url": "https://moinulislam.pages.dev/",
+    "jobTitle": "QA Automation & Security Testing Engineer"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Moinul Islam",
+    "url": "https://moinulislam.pages.dev/"
+  }
+}
+  </script>
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/img/favicon-96.png" type="image/png" sizes="96x96">
+  <link rel="icon" href="/assets/img/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="alternate" type="application/atom+xml" href="/blog/feed.xml" title="Moinul Islam — Blog">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script src="/assets/js/theme-init.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img class="brand-mark" src="/assets/img/profile.webp" alt="" width="34" height="34">
+        <span class="brand-name">Moinul Islam</span>
+      </a>
+      <nav class="site-nav page-nav" aria-label="Main">
+        <a href="/">Portfolio</a>
+        <a href="/blog/">Blog</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="true">
+        <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="article">
+    <article class="container">
+      <p class="breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a></p>
+      <h1>OWASP Top 10 Testing Guide for Bangladeshi Developers</h1>
+      <p class="post-meta">By <a href="/">Moinul Islam</a> · <time datetime="2026-12-06">6 December 2026</time></p>
+
+        <p class="lead">This OWASP Top 10 testing guide for Bangladeshi developers turns each of the ten 2025 risk categories into concrete tests you can run before a release. Start with access control and authentication, because they cause the most damage, then cover misconfiguration, injection and error handling, and finally the supply chain, logging and design checks that most teams skip. Every check below works with free tools: Burp Suite Community, OWASP ZAP, Nmap and Playwright.</p>
+        <p>The <a href="https://owasp.org/Top10/2025/" target="_blank" rel="noopener noreferrer">OWASP Top 10:2025</a> is an awareness list, not a complete test plan. Use it as the minimum baseline, and add tests for your own business logic on top.</p>
+        <p><strong>Only test applications you're authorized to test:</strong> your own product, a staging environment you have written permission for, or a bug bounty programme whose scope includes the target.</p>
+
+        <h2>1. What changed in the OWASP Top 10:2025</h2>
+        <p>If your team still tests against the 2021 list, these are the differences that matter for a test plan:</p>
+        <ul>
+          <li><strong>A01 Broken Access Control</strong> is still first, and server-side request forgery (SSRF) is now part of it.</li>
+          <li><strong>A02 Security Misconfiguration</strong> moved up to second place.</li>
+          <li><strong>A03 Software Supply Chain Failures</strong> replaces "Vulnerable and Outdated Components" and covers the whole build and dependency chain.</li>
+          <li><strong>A10 Mishandling of Exceptional Conditions</strong> is new: errors, timeouts and edge cases that leave the application in an unsafe state.</li>
+        </ul>
+        <p>The remaining categories are A04 Cryptographic Failures, A05 Injection, A06 Insecure Design, A07 Authentication Failures, A08 Software or Data Integrity Failures and A09 Security Logging and Alerting Failures. The sections below group them by how you test them, not by their number.</p>
+
+        <h2>2. Test access control and authentication (A01, A07)</h2>
+        <p>Create at least two users in each role, with separate data. Then, for every request that reads or changes an object:</p>
+        <ul>
+          <li>Replay user A's request with user B's session. Expect <code>403</code> or <code>404</code>, never user A's data.</li>
+          <li>Replay admin-only requests with a normal user's session, including <code>PUT</code> and <code>DELETE</code> methods the UI never shows.</li>
+          <li>Remove the session cookie or token completely. Every protected endpoint should return <code>401</code>.</li>
+          <li>For SSRF, find any field that takes a URL (webhooks, image import, PDF generation) and check that internal addresses such as <code>http://127.0.0.1</code> or <code>http://169.254.169.254</code> are refused.</li>
+        </ul>
+        <p>For authentication, test login rate limits, account lockout, password reset tokens (single use, short expiry), and whether old sessions die after logout and password change. The two-account method is explained step by step in the <a href="/blog/idor-testing-checklist-for-qa-engineers/">IDOR testing checklist</a>.</p>
+
+        <h2>3. Test misconfiguration and cryptography (A02, A04)</h2>
+        <p>Misconfiguration is the easiest category to find and the easiest to fix. On staging, check:</p>
+        <ul>
+          <li>Exposed files: <code>/.env</code>, <code>/.git/config</code>, backup archives, <code>phpinfo</code> pages and admin panels left on default paths.</li>
+          <li>Debug mode and verbose errors switched on in a public environment.</li>
+          <li>CORS that reflects any <code>Origin</code> header with credentials allowed.</li>
+          <li>Open ports and services nobody meant to expose. Scan your own host only:</li>
+        </ul>
+<pre tabindex="0"><code>nmap -sV --top-ports 1000 staging.example.com</code></pre>
+        <p>For A04, confirm that HTTP redirects to HTTPS, that the <code>Strict-Transport-Security</code> header is set, and that old TLS versions are disabled (testssl.sh reports this). Ask the developers how passwords are stored: the answer should be a slow hash such as bcrypt or Argon2, never MD5, SHA-1 or reversible encryption. Also search the shipped JavaScript bundles for API keys and secrets.</p>
+
+        <h2>4. Test injection and exceptional conditions (A05, A10)</h2>
+        <p>For injection, map every input that reaches a database, a shell, a template or the HTML page: form fields, query strings, headers, JSON bodies and file names. Send a single quote, then boolean and time-based payloads, and watch for errors or timing differences. Test cross-site scripting with harmless payloads such as <code>&lt;b&gt;x&lt;/b&gt;</code> before trying script tags. The <a href="/blog/sql-injection-testing-for-qa-engineers/">SQL injection testing checklist</a> covers the payloads and tools in detail.</p>
+        <p>A10 asks a different question: what happens when something goes wrong? Try these:</p>
+        <ul>
+          <li>Malformed JSON, missing required fields, very large values and wrong data types.</li>
+          <li>A payment or OTP callback that arrives twice, late, or not at all.</li>
+          <li>A downstream service that times out in the middle of a transaction.</li>
+        </ul>
+        <p>The application should fail closed: return a clean <code>4xx</code> error, roll back half-finished work, and never show a stack trace, SQL error or file path to the user.</p>
+
+        <h2>5. Test the supply chain and integrity (A03, A08)</h2>
+        <p>These categories are about what your application is built from and what it trusts. QA can cover most of the checks from the command line or in CI:</p>
+        <ul>
+          <li>Run <code>npm audit --audit-level=high</code>, <code>pip-audit</code> or OWASP Dependency-Check against every build and track the results.</li>
+          <li>Check that lockfiles (<code>package-lock.json</code>, <code>poetry.lock</code>) are committed, so a build can't silently pull a different version.</li>
+          <li>Look for scripts loaded from third-party CDNs without Subresource Integrity (<code>integrity</code> attributes).</li>
+          <li>For A08, test that the server rejects tampered signed data: cookies, JWTs, webhook signatures and update files. Change one byte and expect a rejection.</li>
+        </ul>
+
+        <h2>6. Test design and logging (A06, A09)</h2>
+        <p>Insecure design can't be found by a scanner, because the code does exactly what it was designed to do. Review the flows instead. Can a user apply the same discount code twice? Can they change the price or quantity in the request after the cart is calculated? Can they skip the OTP step by calling the next API directly? Write these as test cases during sprint planning, not after release.</p>
+        <p>For A09, perform a few suspicious actions on staging, such as ten failed logins, an access-control violation and a tampered token, then ask whether anyone would notice. Each should create a log entry with a time, user and IP address, the log must not contain passwords or full card numbers, and repeated failures should trigger an alert.</p>
+
+        <h2>7. Applying the OWASP Top 10 testing guide in Bangladesh</h2>
+        <p>The categories are global, but a few patterns come up often in products built for the Bangladeshi market, and they deserve extra test cases:</p>
+        <ul>
+          <li><strong>OTP over SMS:</strong> test OTP expiry, reuse, brute force limits and whether the OTP appears in the API response. That last one is a common leak.</li>
+          <li><strong>Mobile wallets and payment gateways:</strong> use the provider's sandbox, and test that the server verifies the payment status with the gateway instead of trusting the redirect or callback parameters.</li>
+          <li><strong>Bangla and mixed-script input:</strong> include Bangla text and Unicode in injection and validation tests, because filters written for English input sometimes miss them.</li>
+          <li><strong>Small teams with shared staging:</strong> many startups don't have a dedicated security role, so QA is often the only team positioned to run these checks. A written checklist makes them repeatable.</li>
+          <li><strong>Regulated sectors:</strong> banks and fintech companies may also need to meet their regulator's ICT security requirements. Map your OWASP tests to those controls so one test run serves both.</li>
+        </ul>
+        <p>For a full pre-release walkthrough adapted to local products, see the <a href="/blog/web-application-security-testing-checklist-bangladesh/">web application security testing checklist for Bangladesh</a>.</p>
+
+        <h2>8. Automate the baseline in CI</h2>
+        <p>Turn the checks that have a clear pass or fail into regression tests. Playwright's <a href="https://playwright.dev/docs/api-testing" target="_blank" rel="noopener noreferrer">API testing</a> support covers headers, access control and error handling:</p>
+<pre tabindex="0"><code>import { test, expect } from "@playwright/test";
+
+test("A02: security headers are set", async ({ request }) => {
+  const res = await request.get("/");
+  const h = res.headers();
+  expect(h["strict-transport-security"]).toBeTruthy();
+  expect(h["x-content-type-options"]).toBe("nosniff");
+  expect(h["content-security-policy"]).toBeTruthy();
+});
+
+test("A01: user B cannot read user A's order", async ({ request }) => {
+  const res = await request.get(`/api/orders/${fixtures.userA.orderId}`, {
+    headers: { Authorization: `Bearer ${fixtures.userB.token}` },
+  });
+  expect([403, 404]).toContain(res.status());
+});
+
+test("A10: bad input fails cleanly", async ({ request }) => {
+  const res = await request.post("/api/orders", { data: "{not json" });
+  expect(res.status()).toBe(400);
+  expect(await res.text()).not.toMatch(/Traceback|SQLSTATE|at .+\(.+:\d+\)/);
+});</code></pre>
+        <p>Add a passive <a href="https://www.zaproxy.org/docs/docker/baseline-scan/" target="_blank" rel="noopener noreferrer">ZAP baseline scan</a> and a dependency audit to the same pipeline. The setup is described in <a href="/blog/qa-automation-security-testing-ci-pipeline/">QA automation and security testing in one CI pipeline</a>.</p>
+
+        <h2>Key takeaways</h2>
+        <ul>
+          <li>The OWASP Top 10:2025 is a minimum baseline. Add tests for your own business logic.</li>
+          <li>Start with access control and authentication: two users per role, and swap their sessions.</li>
+          <li>Misconfiguration (A02) is now second on the list and is usually quick to find on staging.</li>
+          <li>The new A10 category means testing failures on purpose: bad input, timeouts and duplicate callbacks.</li>
+          <li>Supply chain and logging checks belong in CI, not in a one-off audit.</li>
+          <li>For Bangladeshi products, add specific tests for OTP flows, payment callbacks and Bangla input.</li>
+        </ul>
+
+        <h2>FAQ</h2>
+        <h3>Is the OWASP Top 10 enough for a security test?</h3>
+        <p>No. It lists the most common and serious risk categories, but it isn't a full test plan. Use it as a baseline, then add business-logic tests and, for a more complete approach, the <a href="https://owasp.org/www-project-web-security-testing-guide/" target="_blank" rel="noopener noreferrer">OWASP Web Security Testing Guide</a>.</p>
+        <h3>Can a QA team test the OWASP Top 10 without a penetration tester?</h3>
+        <p>A QA team can cover a lot of it: access control, authentication, headers, error handling, dependency audits and automated scans. Deeper work, such as chaining vulnerabilities or reviewing cryptography in detail, still benefits from a specialist. The baseline checks also make an external test more useful, because the easy issues are already fixed.</p>
+        <h3>Which free tools do I need to start?</h3>
+        <p>Burp Suite Community or OWASP ZAP for intercepting and replaying requests, Nmap for checking your own exposed services, a dependency audit tool for your language, and Playwright or another API test framework to automate the checks in CI.</p>
+
+        <aside class="author-box" aria-label="About the author">
+          <p><strong>Moinul Islam</strong> is a QA automation and security testing engineer in Dhaka, Bangladesh, with nearly six years of web, mobile and API testing, building test automation frameworks and doing hands-on security testing with Burp Suite, OWASP ZAP and Kali Linux. <a href="/">See the portfolio</a> or <a href="mailto:sabbir722722@gmail.com">get in touch</a>.</p>
+        </aside>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Moinul Islam · QA Automation &amp; Security Testing Engineer, Dhaka, Bangladesh</p>
+      <p><a href="/blog/feed.xml">RSS / Atom feed</a></p>
+    </div>
+  </footer>
+
+  <script src="/assets/js/page.js"></script>
+  <script src="/assets/js/vendor/lenis.min.js"></script>
+  <script src="/assets/js/motion.js"></script>
+</body>
+</html>
