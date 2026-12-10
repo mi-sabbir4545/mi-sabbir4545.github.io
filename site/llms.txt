@@ -45,6 +45,7 @@
 
 ## Articles
 
+- Burp Suite for QA Engineers: A Practical Workflow: https://moinulislam.pages.dev/blog/burp-suite-for-qa-engineers/
 - OWASP Top 10 Testing Guide for Bangladeshi Developers: https://moinulislam.pages.dev/blog/owasp-top-10-testing-guide-bangladesh/
 - SQL Injection Testing for QA Engineers: A Checklist: https://moinulislam.pages.dev/blog/sql-injection-testing-for-qa-engineers/
 - VAPT for Startups in Bangladesh: A Practical Guide: https://moinulislam.pages.dev/blog/vapt-for-startups-bangladesh/
