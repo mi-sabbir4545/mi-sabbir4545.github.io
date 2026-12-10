@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <title>Burp Suite for QA Engineers: A Practical Workflow | Moinul Islam</title>
+  <meta name="description" content="Burp Suite for QA engineers: set up the proxy and scope, replay requests in Repeater, vary them with Intruder, then turn findings into Playwright tests.">
+  <meta name="author" content="Moinul Islam">
+  <meta name="theme-color" content="#fafafd">
+  <link rel="canonical" href="https://moinulislam.pages.dev/blog/burp-suite-for-qa-engineers/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://moinulislam.pages.dev/blog/burp-suite-for-qa-engineers/">
+  <meta property="og:title" content="Burp Suite for QA Engineers: A Practical Workflow | Moinul Islam">
+  <meta property="og:description" content="Burp Suite for QA engineers: set up the proxy and scope, replay requests in Repeater, vary them with Intruder, then turn findings into Playwright tests.">
+  <meta property="og:image" content="https://moinulislam.pages.dev/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Burp Suite for QA Engineers: A Practical Workflow | Moinul Islam">
+  <meta name="twitter:description" content="Burp Suite for QA engineers: set up the proxy and scope, replay requests in Repeater, vary them with Intruder, then turn findings into Playwright tests.">
+  <meta name="twitter:image" content="https://moinulislam.pages.dev/assets/img/og-image.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Burp Suite for QA Engineers: A Practical Workflow",
+  "description": "Burp Suite for QA engineers: set up the proxy and scope, replay requests in Repeater, vary them with Intruder, then turn findings into Playwright tests.",
+  "url": "https://moinulislam.pages.dev/blog/burp-suite-for-qa-engineers/",
+  "mainEntityOfPage": "https://moinulislam.pages.dev/blog/burp-suite-for-qa-engineers/",
+  "datePublished": "2026-12-10",
+  "dateModified": "2026-12-10",
+  "inLanguage": "en",
+  "keywords": [
+    "Burp Suite for QA engineers",
+    "Burp Suite tutorial",
+    "Burp Repeater",
+    "Burp Intruder",
+    "security testing",
+    "Playwright",
+    "QA"
+  ],
+  "wordCount": 1685,
+  "image": "https://moinulislam.pages.dev/assets/img/og-image.png",
+  "author": {
+    "@type": "Person",
+    "name": "Moinul Islam",
+    "url": "https://moinulislam.pages.dev/",
+    "jobTitle": "QA Automation & Security Testing Engineer"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Moinul Islam",
+    "url": "https://moinulislam.pages.dev/"
+  }
+}
+  </script>
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/img/favicon-96.png" type="image/png" sizes="96x96">
+  <link rel="icon" href="/assets/img/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="alternate" type="application/atom+xml" href="/blog/feed.xml" title="Moinul Islam — Blog">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script src="/assets/js/theme-init.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img class="brand-mark" src="/assets/img/profile.webp" alt="" width="34" height="34">
+        <span class="brand-name">Moinul Islam</span>
+      </a>
+      <nav class="site-nav page-nav" aria-label="Main">
+        <a href="/">Portfolio</a>
+        <a href="/blog/">Blog</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="true">
+        <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="article">
+    <article class="container">
+      <p class="breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a></p>
+      <h1>Burp Suite for QA Engineers: A Practical Workflow</h1>
+      <p class="post-meta">By <a href="/">Moinul Islam</a> · <time datetime="2026-12-10">10 December 2026</time></p>
+
+        <p class="lead">Burp Suite for QA engineers is mostly about three tools: the Proxy, which records every request your browser or app sends; Repeater, which lets you change one request and resend it; and Intruder, which sends many variations of it. The free Community Edition is enough to start. This guide shows a workflow that fits into normal QA work, from setting the scope to turning what you find into automated regression tests.</p>
+        <p>You don't need to become a penetration tester to get value from Burp. Most security bugs that QA teams can catch, such as broken access control, missing server-side validation and weak authentication, show up the moment you stop testing through the UI and start editing the raw HTTP requests behind it.</p>
+        <p><strong>Only test applications you're authorized to test:</strong> your own product, a staging environment you have written permission for, or a bug bounty programme whose scope includes the target. Burp sends real requests, and some of them change data.</p>
+
+        <h2>1. Community or Professional: what a QA team actually needs</h2>
+        <p>PortSwigger ships two desktop editions that matter here:</p>
+        <ul>
+          <li><strong>Community Edition (free):</strong> Proxy, Repeater, Intruder (rate-limited), Decoder, Comparer, Sequencer, Organizer, Logger and BApp Store extensions. This covers everything in this article.</li>
+          <li><strong>Professional (paid):</strong> adds the automated scanner, an unthrottled Intruder, Burp Collaborator for out-of-band testing, saved projects and more extensions that depend on Pro features.</li>
+        </ul>
+        <p>Start with Community. If the team later wants automated scanning in a pipeline, a free option like the <a href="https://www.zaproxy.org/docs/" target="_blank" rel="noopener noreferrer">OWASP ZAP</a> baseline scan is worth trying before buying licences.</p>
+
+        <h2>2. Set up the proxy, the browser and the scope</h2>
+        <p>The quickest setup is Burp's built-in Chromium browser, which is already configured to use the proxy and trust Burp's certificate:</p>
+        <ol>
+          <li>Start Burp with a temporary project and default settings.</li>
+          <li>Go to <strong>Proxy → Intercept</strong>, make sure intercept is off, and click <strong>Open browser</strong>.</li>
+          <li>Log in to the staging application in that browser and click through a few pages.</li>
+          <li>Open <strong>Target → Site map</strong>, right-click your staging host and choose <strong>Add to scope</strong>. Accept the prompt to stop logging out-of-scope traffic.</li>
+          <li>In <strong>Proxy → HTTP history</strong>, set the filter to show only in-scope items.</li>
+        </ol>
+        <p>If you prefer your own browser, point it at the proxy listener (<code>127.0.0.1:8080</code> by default) and install Burp's CA certificate from <code>http://burpsuite</code>. Use a separate browser profile for this, so your personal browsing never goes through the proxy.</p>
+        <p>Scope matters more than it looks. Without it, HTTP history fills up with analytics, fonts and third-party calls, and it becomes easy to send a test request to a host you have no permission to touch.</p>
+
+        <h2>3. Use Proxy history as a map of the application</h2>
+        <p>Before testing anything, run one normal pass of the feature you're about to test, with intercept off. HTTP history now shows every request the UI makes, including the ones the UI never displays. Look for:</p>
+        <ul>
+          <li><strong>Object IDs:</strong> <code>/api/orders/1042</code>, <code>?userId=</code>, IDs inside JSON bodies.</li>
+          <li><strong>Fields the UI hides or disables:</strong> <code>price</code>, <code>role</code>, <code>status</code>, <code>discount</code>, <code>isAdmin</code>.</li>
+          <li><strong>Endpoints that only appear for some roles:</strong> admin actions, exports, bulk updates.</li>
+          <li><strong>Client-side checks:</strong> limits enforced only in JavaScript, such as maximum quantity or file size.</li>
+          <li><strong>Sensitive data in responses:</strong> fields returned by the API that the page never shows.</li>
+        </ul>
+        <p>Add a note or highlight to the interesting rows. This list becomes your test plan for the next steps.</p>
+
+        <h2>4. Repeater: where most QA findings happen</h2>
+        <p>Right-click any request and choose <strong>Send to Repeater</strong> (<code>Ctrl+R</code>). Repeater lets you edit the method, path, headers and body, send it, and read the raw response. Give each tab a clear name, such as "order update – qty". Then work through the cases a UI test can't reach:</p>
+        <ul>
+          <li><strong>Validation:</strong> negative or zero quantities, very long strings, wrong types (<code>"qty": "abc"</code>), missing required fields, extra unknown fields.</li>
+          <li><strong>Access control:</strong> replace the session cookie or token with another user's and replay. This is the core of my <a href="/blog/idor-testing-checklist-for-qa-engineers/">IDOR testing checklist</a>.</li>
+          <li><strong>Authentication:</strong> remove the token, use an expired one or change a claim. The <a href="/blog/jwt-testing-checklist-for-qa-engineers/">JWT testing checklist</a> covers the token cases in detail.</li>
+          <li><strong>Hidden fields:</strong> add <code>"role": "admin"</code> or change <code>"price"</code> and check whether the server accepts it (mass assignment).</li>
+          <li><strong>Injection probes:</strong> a single quote or a template expression in a text field, watching for errors or changed behaviour. The <a href="/blog/sql-injection-testing-for-qa-engineers/">SQL injection testing checklist</a> explains how to confirm what you see.</li>
+          <li><strong>Error handling:</strong> stack traces, framework versions or SQL fragments in error responses.</li>
+        </ul>
+        <p>The expected result is always the same question: did the server enforce the rule, or did it trust the client? A <code>200</code> on a request that should have failed is the finding.</p>
+
+        <h2>5. Intruder and Comparer for many variations</h2>
+        <p>When one request needs dozens of values, send it to Intruder (<code>Ctrl+I</code>), mark the positions to change and load a payload list. The attack types are:</p>
+        <ul>
+          <li><strong>Sniper:</strong> one payload list, one position at a time. Good for trying a list of IDs or boundary values.</li>
+          <li><strong>Battering ram:</strong> the same payload in every position at once.</li>
+          <li><strong>Pitchfork:</strong> several lists in step, for example user ID and its matching token.</li>
+          <li><strong>Cluster bomb:</strong> every combination of several lists. It grows fast, so keep the lists short.</li>
+        </ul>
+        <p>Sort the results by status code and response length. An outlier is usually the interesting one. For numeric fields, the edges from boundary value analysis (minimum, maximum and one either side) make a good payload list.</p>
+        <p>In Community Edition, Intruder is throttled, which is fine for a few hundred requests on staging. Agree on limits with the team first: even slow attacks can lock accounts, send real emails or SMS, or fill a shared database.</p>
+        <p>Use <strong>Comparer</strong> when two responses look the same but behave differently, for example the response for an existing user versus a non-existent one on the password-reset endpoint. A word-level diff shows small differences that reveal which accounts exist.</p>
+
+        <h2>6. Extensions worth installing</h2>
+        <p>Install extensions from <strong>Extensions → BApp Store</strong>. A short list that pays off for QA work:</p>
+        <ul>
+          <li><strong>Autorize:</strong> replays every request you make as a second, lower-privileged user and flags the ones that still succeed. It's written in Python, so it needs the Jython standalone JAR configured in Burp's settings.</li>
+          <li><strong>JWT Editor:</strong> decodes, edits and re-signs JSON Web Tokens inside Repeater.</li>
+          <li><strong>Logger++:</strong> searchable, filterable logging of all traffic, useful when HTTP history gets large.</li>
+          <li><strong>Param Miner:</strong> finds hidden parameters and headers the application reacts to.</li>
+        </ul>
+        <p>Add extensions one at a time. Each one slows Burp down a little and adds its own traffic.</p>
+
+        <h2>7. Testing mobile apps through Burp</h2>
+        <p>The same workflow works for Android and iOS apps, because they talk to the same kind of APIs:</p>
+        <ol>
+          <li>Add a proxy listener on all interfaces, or on your machine's LAN IP, port <code>8080</code>.</li>
+          <li>On the test device, set the Wi-Fi proxy to that IP and port.</li>
+          <li>Open <code>http://burpsuite</code> on the device, download the CA certificate and install it.</li>
+        </ol>
+        <p>Since Android 7, apps don't trust user-installed certificates by default. The cleanest fix for a QA team is to ask developers for a debug build whose <code>network_security_config.xml</code> trusts user certificates in debug only. If the app uses certificate pinning, ask for a test build with pinning disabled rather than bypassing it yourself.</p>
+
+        <h2>8. From Burp finding to bug report and regression test</h2>
+        <p>A finding is only useful if a developer can reproduce it and it stays fixed. For each one:</p>
+        <ul>
+          <li><strong>Report:</strong> the original request, the single change you made, and the response, with tokens and personal data masked. Right-click a request and use <strong>Copy as curl command</strong> to give developers a one-line reproduction.</li>
+          <li><strong>Impact:</strong> what a real user could do with it, in one sentence.</li>
+          <li><strong>Regression test:</strong> after the fix, turn the Repeater request into an automated test that runs in CI.</li>
+        </ul>
+        <p>Here is a Repeater finding, a negative quantity the server accepted, rewritten with Playwright's <a href="https://playwright.dev/docs/api-testing" target="_blank" rel="noopener noreferrer">API testing</a> support:</p>
+<pre tabindex="0"><code>import { test, expect } from "@playwright/test";
+
+test("rejects a negative quantity on order update", async ({ request }) => {
+  const res = await request.patch("/api/orders/1042", {
+    headers: { Authorization: `Bearer ${process.env.USER_A_TOKEN}` },
+    data: { items: [{ sku: "TSHIRT-M", qty: -5 }] },
+  });
+  expect(res.status()).toBe(400);
+});
+
+test("user B cannot update user A's order", async ({ request }) => {
+  const res = await request.patch("/api/orders/1042", {
+    headers: { Authorization: `Bearer ${process.env.USER_B_TOKEN}` },
+    data: { items: [{ sku: "TSHIRT-M", qty: 1 }] },
+  });
+  expect([403, 404]).toContain(res.status());
+});</code></pre>
+        <p>Keep tokens in environment variables or CI secrets, never in the test file. Over time these tests become a security regression suite that runs on every build, and Burp stays the tool you use to find the next case.</p>
+
+        <h2>Key takeaways</h2>
+        <ul>
+          <li>Burp Suite Community Edition covers what most QA engineers need: Proxy, Repeater, Intruder and Comparer.</li>
+          <li>Set the target scope first, so you only record and test hosts you're allowed to test.</li>
+          <li>Use Proxy history to find IDs, hidden fields and endpoints the UI never shows.</li>
+          <li>Repeater is where most findings happen: change one thing, resend, and check whether the server enforced the rule.</li>
+          <li>Throttle Intruder and agree on limits, because attacks can lock accounts and send real messages.</li>
+          <li>Turn every confirmed finding into an automated test. The <a href="https://portswigger.net/burp/documentation/desktop" target="_blank" rel="noopener noreferrer">Burp Suite documentation</a> covers each tool in more depth.</li>
+        </ul>
+
+        <h2>FAQ</h2>
+        <h3>Is Burp Suite Community Edition enough for QA testing?</h3>
+        <p>Yes, for manual testing. Proxy, Repeater, Comparer and a rate-limited Intruder cover access control, validation, authentication and injection checks. You need Professional for the automated scanner, Burp Collaborator and fast Intruder attacks.</p>
+        <h3>Do I need to know hacking to use Burp Suite as a QA engineer?</h3>
+        <p>No. If you can read an HTTP request and write a test case, you can use Burp. Start by replaying requests with small changes and asking whether the server enforced the rule. PortSwigger's free <a href="https://portswigger.net/web-security" target="_blank" rel="noopener noreferrer">Web Security Academy</a> has labs for practice.</p>
+        <h3>What is the difference between Burp Suite and OWASP ZAP?</h3>
+        <p>Both are intercepting proxies with manual and automated features. Burp's manual tools are very polished, and its scanner is paid. ZAP is free and open source, with an automated scanner that is easy to run in CI. Many teams use Burp for manual testing and ZAP for pipeline scans.</p>
+
+        <aside class="author-box" aria-label="About the author">
+          <p><strong>Moinul Islam</strong> is a QA automation and security testing engineer in Dhaka, Bangladesh, with nearly six years of web, mobile and API testing, building test automation frameworks and doing hands-on security testing with Burp Suite, OWASP ZAP and Kali Linux. <a href="/">See the portfolio</a> or <a href="mailto:sabbir722722@gmail.com">get in touch</a>.</p>
+        </aside>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Moinul Islam · QA Automation &amp; Security Testing Engineer, Dhaka, Bangladesh</p>
+      <p><a href="/blog/feed.xml">RSS / Atom feed</a></p>
+    </div>
+  </footer>
+
+  <script src="/assets/js/page.js"></script>
+  <script src="/assets/js/vendor/lenis.min.js"></script>
+  <script src="/assets/js/motion.js"></script>
+</body>
+</html>
