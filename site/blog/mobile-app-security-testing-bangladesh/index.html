@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <title>Mobile App Security Testing in Bangladesh: A QA Guide | Moinul Islam</title>
+  <meta name="description" content="Mobile app security testing in Bangladesh: a QA guide to checking Android and iOS app storage, traffic, OTP login and APIs against OWASP MASVS.">
+  <meta name="author" content="Moinul Islam">
+  <meta name="theme-color" content="#fafafd">
+  <link rel="canonical" href="https://moinulislam.pages.dev/blog/mobile-app-security-testing-bangladesh/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://moinulislam.pages.dev/blog/mobile-app-security-testing-bangladesh/">
+  <meta property="og:title" content="Mobile App Security Testing in Bangladesh: A QA Guide | Moinul Islam">
+  <meta property="og:description" content="Mobile app security testing in Bangladesh: a QA guide to checking Android and iOS app storage, traffic, OTP login and APIs against OWASP MASVS.">
+  <meta property="og:image" content="https://moinulislam.pages.dev/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mobile App Security Testing in Bangladesh: A QA Guide | Moinul Islam">
+  <meta name="twitter:description" content="Mobile app security testing in Bangladesh: a QA guide to checking Android and iOS app storage, traffic, OTP login and APIs against OWASP MASVS.">
+  <meta name="twitter:image" content="https://moinulislam.pages.dev/assets/img/og-image.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Mobile App Security Testing in Bangladesh: A QA Guide",
+  "description": "Mobile app security testing in Bangladesh: a QA guide to checking Android and iOS app storage, traffic, OTP login and APIs against OWASP MASVS.",
+  "url": "https://moinulislam.pages.dev/blog/mobile-app-security-testing-bangladesh/",
+  "mainEntityOfPage": "https://moinulislam.pages.dev/blog/mobile-app-security-testing-bangladesh/",
+  "datePublished": "2026-12-13",
+  "dateModified": "2026-12-13",
+  "inLanguage": "en",
+  "keywords": [
+    "mobile app security testing",
+    "mobile app security testing in Bangladesh",
+    "OWASP MASVS",
+    "OWASP MASTG",
+    "Android security testing",
+    "iOS security testing",
+    "OTP testing",
+    "QA"
+  ],
+  "wordCount": 1791,
+  "image": "https://moinulislam.pages.dev/assets/img/og-image.png",
+  "author": {
+    "@type": "Person",
+    "name": "Moinul Islam",
+    "url": "https://moinulislam.pages.dev/",
+    "jobTitle": "QA Automation & Security Testing Engineer"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Moinul Islam",
+    "url": "https://moinulislam.pages.dev/"
+  }
+}
+  </script>
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/img/favicon-96.png" type="image/png" sizes="96x96">
+  <link rel="icon" href="/assets/img/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="alternate" type="application/atom+xml" href="/blog/feed.xml" title="Moinul Islam — Blog">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script src="/assets/js/theme-init.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img class="brand-mark" src="/assets/img/profile.webp" alt="" width="34" height="34">
+        <span class="brand-name">Moinul Islam</span>
+      </a>
+      <nav class="site-nav page-nav" aria-label="Main">
+        <a href="/">Portfolio</a>
+        <a href="/blog/">Blog</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="true">
+        <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="article">
+    <article class="container">
+      <p class="breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a></p>
+      <h1>Mobile App Security Testing in Bangladesh: A QA Guide</h1>
+      <p class="post-meta">By <a href="/">Moinul Islam</a> · <time datetime="2026-12-13">13 December 2026</time></p>
+
+        <p class="lead">Mobile app security testing checks what an Android or iOS app stores on the phone, what it sends over the network, and whether the API behind it enforces login, OTP and access rules on the server. In Bangladesh, where wallets, banking, e-commerce and delivery apps are used on shared and older phones and log in with SMS OTP, those three areas cause most of the serious problems. This guide shows how a QA team can test them against the OWASP mobile standards with a debug build, a proxy and a few command-line tools.</p>
+        <p><strong>Only test apps and backends you're authorized to test:</strong> your own product, a staging environment you have written permission for, or a bug bounty programme whose scope includes the mobile app.</p>
+
+        <h2>1. Use OWASP MASVS and the Mobile Top 10 as your checklist</h2>
+        <p>Two OWASP projects give you a structure, so you test against a standard instead of a list of tricks:</p>
+        <ul>
+          <li><strong><a href="https://mas.owasp.org/MASVS/" target="_blank" rel="noopener noreferrer">OWASP MASVS</a></strong> (Mobile Application Security Verification Standard) groups requirements into areas: <code>STORAGE</code>, <code>CRYPTO</code>, <code>AUTH</code>, <code>NETWORK</code>, <code>PLATFORM</code>, <code>CODE</code>, <code>RESILIENCE</code> and <code>PRIVACY</code>.</li>
+          <li><strong><a href="https://mas.owasp.org/MASTG/" target="_blank" rel="noopener noreferrer">OWASP MASTG</a></strong> (Mobile Application Security Testing Guide) explains how to test each requirement on Android and iOS, with tools and commands.</li>
+          <li><strong><a href="https://owasp.org/www-project-mobile-top-10/" target="_blank" rel="noopener noreferrer">OWASP Mobile Top 10</a></strong> (2024) is the short risk list, from M1 Improper Credential Usage to M10 Insufficient Cryptography.</li>
+        </ul>
+        <p>For a QA team, a practical first pass covers <code>STORAGE</code>, <code>NETWORK</code>, <code>AUTH</code> and <code>PLATFORM</code>. Reverse-engineering protections in <code>RESILIENCE</code> matter most for banking and wallet apps and usually need a specialist.</p>
+
+        <h2>2. Set up a test lab: device, debug build and proxy</h2>
+        <p>Ask the developers for two builds of the same version: a <strong>debug build</strong> for inspecting storage and traffic, and the <strong>release build</strong> that goes to the Play Store or App Store, for checking that protections are actually switched on. You also need a test device or emulator you can wipe, test accounts for every role, and a proxy such as Burp Suite or OWASP ZAP.</p>
+        <p>Since Android 7, apps ignore user-installed CA certificates by default, so the proxy's certificate won't work on its own. Instead of rooting a phone, ask developers to add a network security config that trusts user certificates in debug builds only:</p>
+<pre tabindex="0"><code>&lt;!-- res/xml/network_security_config.xml --&gt;
+&lt;network-security-config&gt;
+  &lt;debug-overrides&gt;
+    &lt;trust-anchors&gt;
+      &lt;certificates src="user" /&gt;
+    &lt;/trust-anchors&gt;
+  &lt;/debug-overrides&gt;
+&lt;/network-security-config&gt;</code></pre>
+        <p>The <code>debug-overrides</code> block only applies when the app is debuggable, so it never weakens the release build. The <a href="https://developer.android.com/privacy-and-security/security-config" target="_blank" rel="noopener noreferrer">Android network security configuration docs</a> cover the details. On iOS, install the proxy's certificate profile, then enable it under Settings → General → About → Certificate Trust Settings. The proxy, scope and Repeater workflow is the same as for web apps, as described in <a href="/blog/burp-suite-for-qa-engineers/">Burp Suite for QA engineers</a>.</p>
+
+        <h2>3. Test what the app stores on the phone</h2>
+        <p>Insecure data storage (M9) is one of the easiest mobile issues to find. Log in, use the main features, then look at what the app left behind. On a debuggable Android build, <code>run-as</code> lets you read the app's private folder without root:</p>
+<pre tabindex="0"><code># find the package and list its private files
+adb shell pm list packages | grep example
+adb shell run-as com.example.app ls -R shared_prefs databases files
+
+# read a preferences file and search the logs while you use the app
+adb shell run-as com.example.app cat shared_prefs/session.xml
+adb logcat --pid=$(adb shell pidof -s com.example.app) | grep -iE "token|otp|pin|password"</code></pre>
+        <p>Check for:</p>
+        <ul>
+          <li>Access tokens, refresh tokens, PINs or OTPs stored in plain text in <code>shared_prefs</code>, SQLite databases or files. Tokens belong in the Android Keystore-backed storage or the iOS Keychain, not in <code>SharedPreferences</code> or <code>UserDefaults</code>.</li>
+          <li>Personal data (NID numbers, phone numbers, addresses, transaction history) cached on the device longer than needed.</li>
+          <li>Sensitive values written to logs. Logs are often left on in release builds by mistake.</li>
+          <li>Sensitive screens visible in the recent-apps switcher or in screenshots. Payment and account screens should hide their content when the app goes to the background.</li>
+          <li>What is still on the phone after logout. Logging out should remove the tokens and cached personal data.</li>
+        </ul>
+
+        <h2>4. Test network traffic and certificate pinning</h2>
+        <p>With the debug build going through your proxy, use every feature and read the traffic:</p>
+        <ul>
+          <li><strong>No plain HTTP.</strong> Every request, including images, analytics and third-party SDK calls, should use HTTPS. On Android, check that <code>usesCleartextTraffic</code> is not set to <code>true</code>. On iOS, check that App Transport Security exceptions are justified.</li>
+          <li><strong>No secrets in URLs.</strong> Tokens, OTPs and phone numbers in query strings end up in server and proxy logs.</li>
+          <li><strong>Hidden endpoints.</strong> Mobile apps often call older API versions or admin endpoints that the web app no longer uses. Add every endpoint you see to your API test inventory.</li>
+          <li><strong>Pinning on the release build.</strong> If the app uses certificate pinning, install the release build, route it through the proxy and confirm that requests fail. If pinning is missing in a wallet or banking app, report it.</li>
+        </ul>
+        <p>Pinning makes traffic harder to inspect, but it doesn't protect the server. Anyone who controls their own phone can bypass it, so every check that matters must still happen on the API.</p>
+
+        <h2>5. Mobile app security testing in Bangladesh: OTP, wallets and shared phones</h2>
+        <p>Most serious mobile findings are server-side bugs that the mobile app happens to expose. These are the checks that matter most for apps used in Bangladesh, where login usually means a phone number and an SMS OTP, payments go through mobile wallets and gateways, and phones are often shared, second-hand or running older Android versions:</p>
+        <ul>
+          <li><strong>OTP limits.</strong> A 4- or 6-digit OTP can be guessed if the server allows unlimited attempts. Confirm the server locks out after a few wrong codes, limits resends, and expires the OTP after a short time.</li>
+          <li><strong>OTP in the response.</strong> Check the API response for the OTP request. Some apps return the code to the client "for testing" and forget to remove it.</li>
+          <li><strong>Server-side PIN and OTP checks.</strong> If the app checks the PIN or OTP locally and then just tells the server "verified", change that response in the proxy. The server must verify the code itself.</li>
+          <li><strong>Phone number and account binding.</strong> Try to verify an OTP sent to number A while registering or resetting the password for number B.</li>
+          <li><strong>Sessions on shared phones.</strong> Check that logout invalidates the token on the server, that sessions expire, and that a new device login is visible to the user.</li>
+          <li><strong>Payments.</strong> Use the gateway's sandbox. Confirm the server checks the payment status with the gateway instead of trusting the app's success screen or callback values, and that amounts can't be changed in the request.</li>
+          <li><strong>Old Android versions.</strong> Run your tests on the oldest Android version the app supports.</li>
+        </ul>
+        <p>Then test the API like any other: swap object IDs between two accounts, call endpoints without a token, and send fields the app never sends. The <a href="/blog/api-security-testing-checklist/">API security testing checklist</a> covers those checks, and the <a href="/blog/web-application-security-testing-checklist-bangladesh/">web application security testing checklist for Bangladesh</a> covers the web side of the same product.</p>
+
+        <h2>6. Inspect the app package</h2>
+        <p>Static checks find secrets and risky settings without running the app. Pull the APK from a test device and decode it:</p>
+<pre tabindex="0"><code># copy the installed APK (split APKs list several paths)
+adb shell pm path com.example.app
+adb pull /data/app/.../base.apk app.apk
+
+# decode resources and the manifest, then look for risky settings and secrets
+apktool d app.apk -o app_src
+grep -nE 'debuggable|allowBackup|usesCleartextTraffic|exported="true"' app_src/AndroidManifest.xml
+grep -rniE 'api[_-]?key|secret|password|BEGIN (RSA )?PRIVATE KEY' app_src/res app_src/assets</code></pre>
+        <p>Look for a release build that is debuggable, backups allowed on an app that stores personal data, exported components that don't need to be exported, and hard-coded API keys or credentials. A key that ships inside the app is public: anyone can extract it. <code>jadx</code> shows the decompiled code, and MobSF automates many of these checks.</p>
+
+        <h2>7. Test deep links, exported screens and WebViews</h2>
+        <p>The <code>PLATFORM</code> area covers how the app talks to the rest of the phone. You can open deep links and exported screens directly with <code>adb</code>:</p>
+<pre tabindex="0"><code># open a deep link with parameters the app may trust
+adb shell am start -W -a android.intent.action.VIEW \
+  -d "exampleapp://transfer?to=01700000000&amp;amount=500" com.example.app
+
+# open an exported activity directly, skipping the login screen
+adb shell am start -n com.example.app/.ui.ProfileActivity</code></pre>
+        <ul>
+          <li>A deep link should never complete an action, such as a transfer or a password reset, without the user confirming it.</li>
+          <li>An exported screen that shows account data must still require a logged-in session.</li>
+          <li>WebViews should only load the app's own pages. Check whether a deep link or parameter can make a WebView open an attacker's URL, especially if the WebView exposes a JavaScript bridge to native code.</li>
+        </ul>
+
+        <h2>8. Report findings and turn them into regression tests</h2>
+        <p>Include the app version and build, device and OS version, exact steps, the proxy request and response, and the impact in plain words, for example "OTP can be brute-forced, so any account can be taken over with the phone number alone". Then automate what you can. Most mobile findings are API bugs, so an API test in Playwright, Postman or Rest Assured catches regressions faster than a UI test. Device-side checks can go into an Appium suite.</p>
+
+        <h2>Key takeaways</h2>
+        <ul>
+          <li>Use OWASP MASVS and MASTG as the checklist, and start with storage, network, authentication and platform.</li>
+          <li>Ask for a debug build that trusts user certificates in debug only. Test protections such as pinning on the release build.</li>
+          <li>Tokens and personal data belong in the Keystore or Keychain, never in plain preferences, files or logs.</li>
+          <li>OTP, PIN, session and payment checks must happen on the server. In Bangladesh, OTP login and wallet payments are where to look first.</li>
+          <li>Turn each confirmed finding into an automated API or Appium test.</li>
+        </ul>
+
+        <h2>FAQ</h2>
+        <h3>Do I need a rooted phone for mobile app security testing?</h3>
+        <p>Not to start. A debuggable build lets you read the app's private storage with <code>adb shell run-as</code>, and a debug-only network security config lets the proxy inspect HTTPS traffic. Rooted or jailbroken devices help with deeper work such as testing release builds and runtime protections, usually with tools like Frida.</p>
+        <h3>What is the difference between OWASP MASVS and the Mobile Top 10?</h3>
+        <p>MASVS is a verification standard: a list of requirements an app should meet, grouped by area. The Mobile Top 10 is a short awareness list of the most common risks. Test against MASVS, using MASTG for the how-to, and use the Top 10 to explain priorities.</p>
+        <h3>Which tools does a QA team need for mobile security testing?</h3>
+        <p>A test device or emulator, <code>adb</code>, a proxy such as Burp Suite or OWASP ZAP, <code>apktool</code> and <code>jadx</code> for static checks, and optionally MobSF for automated scans. For regression tests, use your existing API tests and Appium.</p>
+
+        <aside class="author-box" aria-label="About the author">
+          <p><strong>Moinul Islam</strong> is a QA automation and security testing engineer in Dhaka, Bangladesh, with nearly six years of web, mobile and API testing, building test automation frameworks and doing hands-on security testing with Burp Suite, OWASP ZAP and Kali Linux. <a href="/">See the portfolio</a> or <a href="mailto:sabbir722722@gmail.com">get in touch</a>.</p>
+        </aside>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Moinul Islam · QA Automation &amp; Security Testing Engineer, Dhaka, Bangladesh</p>
+      <p><a href="/blog/feed.xml">RSS / Atom feed</a></p>
+    </div>
+  </footer>
+
+  <script src="/assets/js/page.js"></script>
+  <script src="/assets/js/vendor/lenis.min.js"></script>
+  <script src="/assets/js/motion.js"></script>
+</body>
+</html>
