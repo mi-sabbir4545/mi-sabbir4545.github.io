@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <title>Playwright vs Selenium: A QA Engineer's Comparison | Moinul Islam</title>
+  <meta name="description" content="Playwright vs Selenium compared for QA teams: browsers, languages, waits, debugging, mobile and CI, with the same login test in both and when to pick each.">
+  <meta name="author" content="Moinul Islam">
+  <meta name="theme-color" content="#fafafd">
+  <link rel="canonical" href="https://moinulislam.pages.dev/blog/playwright-vs-selenium/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://moinulislam.pages.dev/blog/playwright-vs-selenium/">
+  <meta property="og:title" content="Playwright vs Selenium: A QA Engineer's Comparison | Moinul Islam">
+  <meta property="og:description" content="Playwright vs Selenium compared for QA teams: browsers, languages, waits, debugging, mobile and CI, with the same login test in both and when to pick each.">
+  <meta property="og:image" content="https://moinulislam.pages.dev/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Playwright vs Selenium: A QA Engineer's Comparison | Moinul Islam">
+  <meta name="twitter:description" content="Playwright vs Selenium compared for QA teams: browsers, languages, waits, debugging, mobile and CI, with the same login test in both and when to pick each.">
+  <meta name="twitter:image" content="https://moinulislam.pages.dev/assets/img/og-image.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Playwright vs Selenium: A QA Engineer's Comparison",
+  "description": "Playwright vs Selenium compared for QA teams: browsers, languages, waits, debugging, mobile and CI, with the same login test in both and when to pick each.",
+  "url": "https://moinulislam.pages.dev/blog/playwright-vs-selenium/",
+  "mainEntityOfPage": "https://moinulislam.pages.dev/blog/playwright-vs-selenium/",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "inLanguage": "en",
+  "keywords": [
+    "Playwright vs Selenium",
+    "Playwright",
+    "Selenium WebDriver",
+    "test automation",
+    "UI automation framework",
+    "QA"
+  ],
+  "wordCount": 1509,
+  "image": "https://moinulislam.pages.dev/assets/img/og-image.png",
+  "author": {
+    "@type": "Person",
+    "name": "Moinul Islam",
+    "url": "https://moinulislam.pages.dev/",
+    "jobTitle": "QA Automation & Security Testing Engineer"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Moinul Islam",
+    "url": "https://moinulislam.pages.dev/"
+  }
+}
+  </script>
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/img/favicon-96.png" type="image/png" sizes="96x96">
+  <link rel="icon" href="/assets/img/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="alternate" type="application/atom+xml" href="/blog/feed.xml" title="Moinul Islam — Blog">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script src="/assets/js/theme-init.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img class="brand-mark" src="/assets/img/profile.webp" alt="" width="34" height="34">
+        <span class="brand-name">Moinul Islam</span>
+      </a>
+      <nav class="site-nav page-nav" aria-label="Main">
+        <a href="/">Portfolio</a>
+        <a href="/blog/">Blog</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="true">
+        <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="article">
+    <article class="container">
+      <p class="breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a></p>
+      <h1>Playwright vs Selenium: A QA Engineer's Comparison</h1>
+      <p class="post-meta">By <a href="/">Moinul Islam</a> · <time datetime="2026-12-17">17 December 2026</time></p>
+
+        <p class="lead">In the Playwright vs Selenium choice, pick Playwright for a new web test suite where speed, stable waits and built-in debugging matter most, and pick Selenium when you need real Safari, a language Playwright doesn't support, Appium for native mobile apps, or you already have a large working WebDriver suite. Both are free, open source and production-ready; the right answer depends on your browsers, your team's language and what you already run.</p>
+        <p>I built a UI automation framework from scratch with Selenium WebDriver, Java, TestNG and the Page Object Model, running in Jenkins CI, and this site's own quality gates run on Playwright with axe-core on GitHub Actions. This comparison is about the practical differences a QA team notices in daily work, not benchmark numbers.</p>
+
+        <h2>1. How each tool talks to the browser</h2>
+        <p><strong>Selenium</strong> implements the W3C WebDriver standard. Your test sends HTTP commands to a driver (<code>chromedriver</code>, <code>geckodriver</code>, <code>msedgedriver</code>, <code>safaridriver</code>), and the driver controls a normal, installed browser. Since Selenium 4.6, Selenium Manager downloads the right driver for you, so the old "driver version mismatch" problem is mostly gone. Selenium is also adopting WebDriver BiDi, a newer two-way protocol that adds events such as console logs and network activity.</p>
+        <p><strong>Playwright</strong> talks to the browser over a persistent connection using the browser's own automation protocols. It ships with tested builds of Chromium, Firefox and WebKit, installed with <code>npx playwright install</code>, and can also drive branded Chrome and Edge. Because it holds an open connection, it sees network requests, console messages and page events as they happen, which is what makes features like request interception and tracing straightforward.</p>
+
+        <h2>2. Languages, browsers and runners</h2>
+        <ul>
+          <li><strong>Languages:</strong> Selenium has official bindings for Java, Python, C#, Ruby and JavaScript. Playwright supports JavaScript/TypeScript, Python, Java and .NET.</li>
+          <li><strong>Browsers:</strong> Selenium drives the real installed browsers, including Safari on macOS. Playwright's WebKit is close to Safari's engine but is not the Safari app, so Safari-only bugs can slip through.</li>
+          <li><strong>Test runner:</strong> Selenium is a browser library only; you pair it with TestNG, JUnit, Pytest or NUnit. Playwright for Node includes its own runner (<code>@playwright/test</code>) with fixtures, parallel workers, retries, sharding and HTML reports. In Python, Java and .NET you use Pytest, JUnit or NUnit/MSTest instead.</li>
+          <li><strong>Scaling:</strong> Selenium Grid spreads tests across machines and browsers, and cloud device farms like BrowserStack speak WebDriver. Playwright scales with workers on one machine and <code>--shard</code> across CI jobs.</li>
+        </ul>
+
+        <h2>3. Waits and flaky tests</h2>
+        <p>Most flaky UI tests come from timing: the test clicks before the element is ready. This is the biggest day-to-day difference between the two tools.</p>
+        <ul>
+          <li><strong>Selenium:</strong> you add explicit waits yourself, usually <code>WebDriverWait</code> with <code>ExpectedConditions</code>. A missing wait often passes locally and fails in CI. Mixing implicit and explicit waits makes timing harder to reason about, so the Selenium docs advise against it.</li>
+          <li><strong>Playwright:</strong> every action waits for the element to be attached, visible, stable, enabled and able to receive events before it acts. Web-first assertions such as <code>toBeVisible()</code> and <code>toHaveText()</code> retry until they pass or time out. You rarely write a wait by hand.</li>
+        </ul>
+        <p>Auto-waiting doesn't remove flakiness caused by shared test data or a slow backend. It removes the "element not ready yet" class of failures, which is usually the largest one.</p>
+
+        <h2>4. The same login test in both</h2>
+        <p>Selenium with Java and TestNG, using an explicit wait:</p>
+<pre tabindex="0"><code>@Test
+public void userCanLogIn() {
+    WebDriver driver = new ChromeDriver();
+    try {
+        driver.get("https://staging.example.com/login");
+        driver.findElement(By.id("email")).sendKeys("qa.user@example.com");
+        driver.findElement(By.id("password")).sendKeys(System.getenv("QA_PASSWORD"));
+        driver.findElement(By.cssSelector("button[type='submit']")).click();
+
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        WebElement heading = wait.until(
+            ExpectedConditions.visibilityOfElementLocated(By.tagName("h1")));
+        Assert.assertEquals(heading.getText(), "Dashboard");
+    } finally {
+        driver.quit();
+    }
+}</code></pre>
+        <p>Playwright with TypeScript, where waiting is built into the locator and the assertion:</p>
+<pre tabindex="0"><code>import { test, expect } from "@playwright/test";
+
+test("user can log in", async ({ page }) =&gt; {
+  await page.goto("/login");
+  await page.getByLabel("Email").fill("qa.user@example.com");
+  await page.getByLabel("Password").fill(process.env.QA_PASSWORD ?? "");
+  await page.getByRole("button", { name: "Sign in" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Dashboard");
+});</code></pre>
+        <p>Two things stand out. Playwright's role and label locators (<code>getByRole</code>, <code>getByLabel</code>) find elements the way a user or screen reader would, so they break less when markup changes. And the browser lifecycle is handled by the runner's <code>page</code> fixture, so there is no <code>quit()</code> to forget. In Selenium, the Page Object Model and a base test class do the same job; they just take more code.</p>
+
+        <h2>5. Debugging, reporting and CI</h2>
+        <ul>
+          <li><strong>Playwright Trace Viewer</strong> records each step with DOM snapshots, network calls and console output. Set <code>trace: "on-first-retry"</code> and a CI failure becomes a file you can open and step through locally.</li>
+          <li><strong>Codegen and UI mode:</strong> <code>npx playwright codegen</code> records actions into code, and <code>npx playwright test --ui</code> lets you watch and rerun tests with time-travel debugging.</li>
+          <li><strong>Selenium</strong> relies on its ecosystem: screenshots on failure via a TestNG or JUnit listener, Allure or ExtentReports for reporting, and logs from the driver. It works well, but you assemble it yourself.</li>
+          <li><strong>CI:</strong> both run headless in Jenkins, GitHub Actions or Docker. Playwright publishes official Docker images with browsers preinstalled; Selenium publishes Docker images for Grid and standalone browsers.</li>
+        </ul>
+        <p>For how UI tests fit next to API and security checks in one pipeline, see <a href="/blog/qa-automation-security-testing-ci-pipeline/">QA automation and security testing in one CI pipeline</a>.</p>
+
+        <h2>6. Mobile, API tests and other edge cases</h2>
+        <ul>
+          <li><strong>Native mobile apps:</strong> Appium uses the WebDriver protocol, so a Selenium team can reuse its skills, page objects and reporting for Android and iOS apps. Playwright only emulates mobile viewports and touch for web pages; it does not test native apps.</li>
+          <li><strong>API testing:</strong> Playwright's <code>request</code> fixture sends HTTP calls in the same test, which is handy for setting up data or checking authorization. Selenium teams usually pair it with Rest Assured or Postman/Newman.</li>
+          <li><strong>Network control:</strong> Playwright's <code>page.route()</code> can mock or block requests and simulate failing APIs. In Selenium this needs a proxy or the newer BiDi features.</li>
+          <li><strong>Multiple tabs, users and iframes:</strong> Playwright's browser contexts give each test a clean, isolated session cheaply, which makes two-user tests (such as access-control checks) simple. Selenium handles tabs and frames with <code>switchTo()</code>, and separate users need separate driver sessions.</li>
+          <li><strong>Saved login state:</strong> Playwright can save cookies and storage once with <code>storageState</code> and reuse them, so most tests skip the login screen.</li>
+        </ul>
+
+        <h2>7. Playwright vs Selenium: which one to choose</h2>
+        <p><strong>Choose Playwright</strong> when you are starting a new web suite, your team writes TypeScript or Python, Chromium, Firefox and WebKit coverage is enough, and you want fast feedback with little framework code.</p>
+        <p><strong>Choose Selenium</strong> when you must test the real Safari app or older browser setups, your team works in C# or Ruby, you also automate native apps with Appium, you run tests on a device cloud or an in-house Grid, or you already have a stable suite that finds bugs.</p>
+        <p>The worst choice is rewriting a working suite because a newer tool is popular. A test suite earns its value through the regressions it catches, not the library it uses. Good test design, such as the techniques in <a href="/blog/boundary-value-analysis-examples/">boundary value analysis examples</a>, matters more than the tool.</p>
+
+        <h2>8. Moving an existing Selenium suite to Playwright</h2>
+        <ol>
+          <li><strong>Don't do a big-bang rewrite.</strong> Write new tests in Playwright and keep the Selenium suite running until the new one covers the same flows.</li>
+          <li><strong>Start with the flakiest tests.</strong> They gain the most from auto-waiting and give you a quick, visible win.</li>
+          <li><strong>Remove waits and sleeps</strong> when porting. Replace <code>Thread.sleep</code> and <code>WebDriverWait</code> with web-first assertions instead of translating them line by line.</li>
+          <li><strong>Swap CSS and XPath for user-facing locators</strong> where possible, and add <code>data-testid</code> attributes for the rest.</li>
+          <li><strong>Keep the page objects idea</strong>, but make them thinner; fixtures replace much of the base-class setup.</li>
+        </ol>
+
+        <h2>Key takeaways</h2>
+        <ul>
+          <li>Playwright gives you auto-waiting, tracing, a test runner and parallel runs out of the box.</li>
+          <li>Selenium gives you the W3C standard, real Safari, more languages and the Appium and Grid ecosystem.</li>
+          <li>Most flakiness Playwright fixes is timing; shared test data still needs good test design.</li>
+          <li>Pick by browsers, team language and mobile needs, not popularity.</li>
+          <li>Migrate gradually, starting with the flakiest tests. Official docs: <a href="https://playwright.dev/docs/intro" target="_blank" rel="noopener noreferrer">Playwright</a> and <a href="https://www.selenium.dev/documentation/" target="_blank" rel="noopener noreferrer">Selenium</a>.</li>
+        </ul>
+
+        <h2>FAQ</h2>
+        <h3>Is Playwright faster than Selenium?</h3>
+        <p>Usually, yes, for the same web tests. The persistent browser connection, cheap browser contexts and built-in parallel workers cut overhead, and auto-waiting removes the padded sleeps many Selenium suites carry. Real speed still depends mostly on your application and test data setup.</p>
+        <h3>Is Selenium still worth learning?</h3>
+        <p>Yes. Many existing enterprise suites run on Selenium, it is the base of Appium for mobile automation, and WebDriver concepts transfer to every other tool. Learning both makes you more useful to a QA team than knowing only one. For a wider plan, see the <a href="/blog/qa-automation-security-testing-career-bangladesh/">QA automation career roadmap</a>.</p>
+        <h3>Can Playwright test Safari?</h3>
+        <p>Playwright tests WebKit, the engine behind Safari, on Windows, Linux and macOS. That catches most WebKit-specific layout and behaviour issues, but it is not the Safari app itself. If Safari is a key browser for your users, add a small Selenium or cloud-device run on real Safari.</p>
+
+        <aside class="author-box" aria-label="About the author">
+          <p><strong>Moinul Islam</strong> is a QA automation and security testing engineer in Dhaka, Bangladesh, with nearly six years of web, mobile and API testing, building test automation frameworks and doing hands-on security testing with Burp Suite, OWASP ZAP and Kali Linux. <a href="/">See the portfolio</a> or <a href="mailto:sabbir722722@gmail.com">get in touch</a>.</p>
+        </aside>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Moinul Islam · QA Automation &amp; Security Testing Engineer, Dhaka, Bangladesh</p>
+      <p><a href="/blog/feed.xml">RSS / Atom feed</a></p>
+    </div>
+  </footer>
+
+  <script src="/assets/js/page.js"></script>
+  <script src="/assets/js/vendor/lenis.min.js"></script>
+  <script src="/assets/js/motion.js"></script>
+</body>
+</html>
