@@ -45,6 +45,7 @@
 
 ## Articles
 
+- Playwright vs Selenium: A QA Engineer's Comparison: https://moinulislam.pages.dev/blog/playwright-vs-selenium/
 - Mobile App Security Testing in Bangladesh: A QA Guide: https://moinulislam.pages.dev/blog/mobile-app-security-testing-bangladesh/
 - Burp Suite for QA Engineers: A Practical Workflow: https://moinulislam.pages.dev/blog/burp-suite-for-qa-engineers/
 - OWASP Top 10 Testing Guide for Bangladeshi Developers: https://moinulislam.pages.dev/blog/owasp-top-10-testing-guide-bangladesh/
