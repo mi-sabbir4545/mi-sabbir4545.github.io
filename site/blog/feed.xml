@@ -4,8 +4,15 @@
   <link href="https://moinulislam.pages.dev/blog/"/>
   <link rel="self" href="https://moinulislam.pages.dev/blog/feed.xml"/>
   <id>https://moinulislam.pages.dev/blog/</id>
-  <updated>2026-12-17T00:00:00Z</updated>
+  <updated>2026-12-20T00:00:00Z</updated>
   <author><name>Moinul Islam</name></author>
+  <entry>
+    <title>Penetration Testing for QA Teams in Bangladesh: A Practical Guide</title>
+    <link href="https://moinulislam.pages.dev/blog/penetration-testing-qa-teams-bangladesh/"/>
+    <id>https://moinulislam.pages.dev/blog/penetration-testing-qa-teams-bangladesh/</id>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <summary>Penetration testing for QA teams in Bangladesh: a five-day internal plan covering scope, OTP and wallet checks, race conditions, safe proof and reporting.</summary>
+  </entry>
   <entry>
     <title>Playwright vs Selenium: A QA Engineer's Comparison</title>
     <link href="https://moinulislam.pages.dev/blog/playwright-vs-selenium/"/>

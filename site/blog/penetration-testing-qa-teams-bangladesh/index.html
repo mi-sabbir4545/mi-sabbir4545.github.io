@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <title>Penetration Testing for QA Teams in Bangladesh | Moinul Islam</title>
+  <meta name="description" content="Penetration testing for QA teams in Bangladesh: a five-day internal plan covering scope, OTP and wallet checks, race conditions, safe proof and reporting.">
+  <meta name="author" content="Moinul Islam">
+  <meta name="theme-color" content="#fafafd">
+  <link rel="canonical" href="https://moinulislam.pages.dev/blog/penetration-testing-qa-teams-bangladesh/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://moinulislam.pages.dev/blog/penetration-testing-qa-teams-bangladesh/">
+  <meta property="og:title" content="Penetration Testing for QA Teams in Bangladesh | Moinul Islam">
+  <meta property="og:description" content="Penetration testing for QA teams in Bangladesh: a five-day internal plan covering scope, OTP and wallet checks, race conditions, safe proof and reporting.">
+  <meta property="og:image" content="https://moinulislam.pages.dev/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Penetration Testing for QA Teams in Bangladesh | Moinul Islam">
+  <meta name="twitter:description" content="Penetration testing for QA teams in Bangladesh: a five-day internal plan covering scope, OTP and wallet checks, race conditions, safe proof and reporting.">
+  <meta name="twitter:image" content="https://moinulislam.pages.dev/assets/img/og-image.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Penetration Testing for QA Teams in Bangladesh: A Practical Guide",
+  "description": "Penetration testing for QA teams in Bangladesh: a five-day internal plan covering scope, OTP and wallet checks, race conditions, safe proof and reporting.",
+  "url": "https://moinulislam.pages.dev/blog/penetration-testing-qa-teams-bangladesh/",
+  "mainEntityOfPage": "https://moinulislam.pages.dev/blog/penetration-testing-qa-teams-bangladesh/",
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "inLanguage": "en",
+  "keywords": [
+    "penetration testing Bangladesh",
+    "penetration testing for QA teams",
+    "security testing",
+    "business logic testing",
+    "race conditions",
+    "Burp Suite",
+    "QA"
+  ],
+  "wordCount": 1577,
+  "image": "https://moinulislam.pages.dev/assets/img/og-image.png",
+  "author": {
+    "@type": "Person",
+    "name": "Moinul Islam",
+    "url": "https://moinulislam.pages.dev/",
+    "jobTitle": "QA Automation & Security Testing Engineer"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Moinul Islam",
+    "url": "https://moinulislam.pages.dev/"
+  }
+}
+  </script>
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/img/favicon-96.png" type="image/png" sizes="96x96">
+  <link rel="icon" href="/assets/img/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="alternate" type="application/atom+xml" href="/blog/feed.xml" title="Moinul Islam — Blog">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script src="/assets/js/theme-init.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img class="brand-mark" src="/assets/img/profile.webp" alt="" width="34" height="34">
+        <span class="brand-name">Moinul Islam</span>
+      </a>
+      <nav class="site-nav page-nav" aria-label="Main">
+        <a href="/">Portfolio</a>
+        <a href="/blog/">Blog</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="true">
+        <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="article">
+    <article class="container">
+      <p class="breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a></p>
+      <h1>Penetration Testing for QA Teams in Bangladesh: A Practical Guide</h1>
+      <p class="post-meta">By <a href="/">Moinul Islam</a> · <time datetime="2026-12-20">20 December 2026</time></p>
+
+        <p class="lead">Penetration testing for QA teams in Bangladesh means using skills testers already have, such as test design, API tools and clear bug reports, to prove what an attacker could do to your own product. A QA team can run a useful internal penetration test in five working days on staging: get written permission, map the attack surface, attack access control and business logic, confirm the impact safely, then report and retest. It doesn't replace an independent test, but it removes the bugs you shouldn't be paying outsiders to find.</p>
+        <p>This guide is the in-house version. If a bank, partner or customer has asked you for a formal report from an external company, start with <a href="/blog/vapt-for-startups-bangladesh/">VAPT for startups in Bangladesh</a> instead.</p>
+        <p><strong>Only test systems you are authorised to test.</strong> Working for the company is not permission by itself. Get it in writing, stay inside the scope, and never test a partner's systems because your app happens to connect to them.</p>
+
+        <h2>1. How a penetration test differs from security test cases</h2>
+        <p>Security test cases ask a closed question: does this endpoint return <code>403</code> for the wrong user? A penetration test asks an open one: starting as an ordinary customer, can I reach another customer's money, data or account? The checks overlap, but the way of working changes:</p>
+        <ul>
+          <li><strong>Goals instead of coverage.</strong> You pick a few outcomes that would hurt the business and try to reach them.</li>
+          <li><strong>Chaining.</strong> A leaked user ID is low severity. So is a missing rate limit. Together they may allow an account takeover, and that is the finding worth reporting.</li>
+          <li><strong>Time-boxing.</strong> You stop when the days run out, and you write down what you did not test.</li>
+        </ul>
+        <p>Exploratory testing charters work well here. "Explore the refund flow as a merchant, looking for ways to refund more than was paid" is both a good charter and a good attack goal.</p>
+
+        <h2>2. Get permission and write the rules of engagement</h2>
+        <p>One page, approved by whoever owns the system, is enough for an internal test:</p>
+<pre tabindex="0"><code>Goals:        1. Read another customer's orders or personal data
+              2. Pay less than the real price, or get a refund twice
+              3. Reach any admin function from a customer account
+In scope:     https://staging.example.com.bd and its REST API
+Out of scope: production, payment gateway, SMS provider, office network,
+              denial of service, social engineering
+Accounts:     customer x2, merchant x2, support x1 (all test data)
+Dates:        Sunday to Thursday, 10:00-18:00
+Stop if:      real customer data appears, or staging becomes unstable
+Contacts:     system owner, DevOps on call</code></pre>
+        <p>The "stop if" line matters. If you find real personal data on staging, stop, save the minimum evidence and report it immediately. Check your hosting provider's testing policy too, because some providers restrict certain kinds of traffic.</p>
+
+        <h2>3. Plan the five days</h2>
+        <ul>
+          <li><strong>Sunday, map:</strong> list hosts, endpoints, roles and the places where money or personal data moves.</li>
+          <li><strong>Monday, identity:</strong> test login, OTP, password reset and sessions.</li>
+          <li><strong>Tuesday, access control:</strong> test every role against every other role's objects and functions.</li>
+          <li><strong>Wednesday, logic and input:</strong> test prices, refunds, coupons, race conditions and injection points.</li>
+          <li><strong>Thursday, prove and report:</strong> confirm impact, write findings and walk developers through them.</li>
+        </ul>
+        <p>Use two testers if you can. One drives while the other takes notes and questions assumptions, then they swap. The <a href="https://owasp.org/www-project-web-security-testing-guide/" target="_blank" rel="noopener noreferrer">OWASP Web Security Testing Guide</a> has a test procedure for most of these areas, so you can reference its test IDs in your notes.</p>
+
+        <h2>4. Map the attack surface</h2>
+        <p>Browse the whole product as each role with Burp Suite recording, then add what the interface doesn't show:</p>
+<pre tabindex="0"><code># All TCP ports on the staging host, then versions on the open ones
+nmap -Pn -p- --open staging.example.com.bd
+nmap -Pn -sV -p 22,80,443,8080 staging.example.com.bd
+
+# Paths the site itself tells you about
+curl -s https://staging.example.com.bd/robots.txt
+curl -s https://staging.example.com.bd/sitemap.xml</code></pre>
+        <p>Replace the ports in the second scan with the ones the first scan found. You also have an advantage an outside attacker doesn't: the API documentation, old test cases and the bug tracker. Look for endpoints that were "temporary", old API versions still running, and modules with a history of permission bugs.</p>
+
+        <h2>5. What penetration testing for QA teams in Bangladesh should target first</h2>
+        <p>With only five days, start with the features local products depend on:</p>
+        <ul>
+          <li><strong>Phone number and OTP login:</strong> is the OTP tied to the number and the session that requested it? Can it be reused, or guessed because attempts aren't limited? Does the API response contain the code? Does <code>+880</code> versus <code>0</code> at the start of a number create two accounts or bypass a limit?</li>
+          <li><strong>Mobile wallet and card checkout:</strong> does the server confirm the amount, currency and order ID with the gateway, or does it trust the browser returning to a success URL? Test this in the gateway's sandbox only.</li>
+          <li><strong>Cash on delivery:</strong> can a customer change the amount, address or status of an order after it's confirmed?</li>
+          <li><strong>NID and KYC uploads:</strong> can you open another user's document by changing an ID or by using the file URL while logged out?</li>
+          <li><strong>Merchant and support panels:</strong> do internal tools check permissions on the server, or only hide the menu item?</li>
+        </ul>
+        <p>For the access control part, work through the two-account method in the <a href="/blog/idor-testing-checklist-for-qa-engineers/">IDOR testing checklist</a>.</p>
+
+        <h2>6. Attack business logic, including race conditions</h2>
+        <p>Scanners don't know that a coupon should work once. Testers do. Skip steps in a flow, repeat steps, send negative or very large quantities, and change values between the cart and the payment. Then try doing the same thing twice at the same moment.</p>
+        <p>A race condition appears when the server checks a rule and updates the record in two separate steps. Two requests can both pass the check before either one saves. Here is a Playwright test for a single-use coupon:</p>
+<pre tabindex="0"><code>import { test, expect } from "@playwright/test";
+
+test("single-use coupon cannot be redeemed in parallel", async ({ request }) => {
+  // Create a fresh coupon and cart in test setup before this step
+  const redeem = () =>
+    request.post("/api/cart/coupon", { data: { code: "TEST-ONCE" } });
+
+  const responses = await Promise.all(Array.from({ length: 10 }, redeem));
+  const accepted = responses.filter((r) => r.ok());
+
+  expect(accepted).toHaveLength(1);
+});</code></pre>
+        <p>Check the final state as well as the responses: load the cart and confirm the discount was applied once. A pass doesn't prove the code is safe, because timing varies, so repeat the test and ask the developer how the rule is enforced. A database constraint or an atomic update is a better answer than "we check first". PortSwigger's <a href="https://portswigger.net/web-security/race-conditions" target="_blank" rel="noopener noreferrer">race conditions guide</a> explains how to line requests up more precisely in Burp Repeater. Try the same idea on refunds, withdrawals, leave requests and reward points.</p>
+
+        <h2>7. Prove the impact without causing damage</h2>
+        <p>A finding needs enough evidence to be believed, and no more than that:</p>
+        <ul>
+          <li>Read one record that belongs to your second test account. Don't download the whole table.</li>
+          <li>Show that a write works by changing a test record you created, then change it back.</li>
+          <li>For SQL injection, a true/false difference or the database version is enough proof.</li>
+          <li>Keep a log of times, accounts and requests, so DevOps can separate your traffic from anything else.</li>
+          <li>Mask tokens, phone numbers and NID numbers in screenshots, and delete test accounts and uploaded files at the end.</li>
+        </ul>
+
+        <h2>8. Report attack paths, fix, then retest</h2>
+        <p>Write each finding the way you write a good bug report, and add the attack path:</p>
+<pre tabindex="0"><code>Title:    Any customer can take over an account using only a phone number
+Path:     1. /api/users/lookup returns the user ID for any phone number
+          2. /api/otp/verify has no attempt limit
+          3. A 4-digit OTP has only 10,000 possible values
+Impact:   Full access to orders, saved addresses and wallet balance
+Evidence: Requests 14, 15 and 22 in the attached log (test accounts only)
+Fix:      Limit attempts per account, expire the OTP after failures,
+          return the same lookup response for known and unknown numbers
+Retest:   Not started</code></pre>
+        <p>End the report with what you did not cover. An honest gap list tells the team what an external tester should look at next. Once fixes are deployed, repeat the original steps, try one variation of each, and add a regression test to your <a href="/blog/qa-automation-security-testing-ci-pipeline/">CI pipeline</a>.</p>
+
+        <h2>Key takeaways</h2>
+        <ul>
+          <li>A QA team can run a focused internal penetration test in five working days.</li>
+          <li>Start with written permission, clear goals and a stop condition.</li>
+          <li>Spend most of the time on identity, access control and business logic, where scanners are weakest.</li>
+          <li>In Bangladesh, put OTP login, wallet checkout, cash on delivery and NID uploads near the top of the list.</li>
+          <li>Chain small issues together and report the path, not only the parts.</li>
+          <li>Use the minimum proof, then retest and automate.</li>
+        </ul>
+
+        <h2>FAQ</h2>
+        <h3>Can QA engineers do penetration testing?</h3>
+        <p>Yes, on systems they have written permission to test. QA engineers already understand the product, its roles and its edge cases. The skills to add are HTTP, a proxy such as Burp Suite, the common vulnerability classes and safe exploitation, which can be practised in legal labs like PortSwigger Web Security Academy.</p>
+        <h3>Does an internal penetration test replace an external one?</h3>
+        <p>No. An internal team shares the product team's assumptions, and partners or regulators may require an independent tester. Use the internal test to fix the common problems first, so the external test goes deeper.</p>
+        <h3>How often should a QA team run one?</h3>
+        <p>Run one before a major launch and after big changes to login, payments or permissions. Between those, keep automated access control and authentication tests running on every build.</p>
+
+        <aside class="author-box" aria-label="About the author">
+          <p><strong>Moinul Islam</strong> is a QA automation and security testing engineer in Dhaka, Bangladesh, with nearly six years of web, mobile and API testing, building test automation frameworks and doing hands-on security testing with Burp Suite, OWASP ZAP and Kali Linux. <a href="/">See the portfolio</a> or <a href="mailto:sabbir722722@gmail.com">get in touch</a>.</p>
+        </aside>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Moinul Islam · QA Automation &amp; Security Testing Engineer, Dhaka, Bangladesh</p>
+      <p><a href="/blog/feed.xml">RSS / Atom feed</a></p>
+    </div>
+  </footer>
+
+  <script src="/assets/js/page.js"></script>
+  <script src="/assets/js/vendor/lenis.min.js"></script>
+  <script src="/assets/js/motion.js"></script>
+</body>
+</html>
