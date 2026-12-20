@@ -45,6 +45,7 @@
 
 ## Articles
 
+- Penetration Testing for QA Teams in Bangladesh: A Practical Guide: https://moinulislam.pages.dev/blog/penetration-testing-qa-teams-bangladesh/
 - Playwright vs Selenium: A QA Engineer's Comparison: https://moinulislam.pages.dev/blog/playwright-vs-selenium/
 - Mobile App Security Testing in Bangladesh: A QA Guide: https://moinulislam.pages.dev/blog/mobile-app-security-testing-bangladesh/
 - Burp Suite for QA Engineers: A Practical Workflow: https://moinulislam.pages.dev/blog/burp-suite-for-qa-engineers/
